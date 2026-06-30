@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Activity</title>
+
+    <script src="jquery-4.0.0.min.js"></script>
+
+    <script>
+        window.jQuery || document.write('<script src="https://code.jquery.com/jquery-4.0.0.min.js"><\/script>');
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    
+    <style>
+        label.error {
+            color: red;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Common Uses of jQuery</h1>
+
+    <p id="jquery-summary">
+        jQuery is a fast, small, and feature-rich JavaScript library designed to simplify HTML document traversal and manipulation, event handling, and animation. Common uses include making AJAX requests to update page content without reloading, easily selecting DOM elements, and utilizing a massive ecosystem of plugins (like form validation) to save development time.
+    </p>
+
+    <form id="contactForm">
+        <div style="margin-bottom: 10px;">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div style="margin-bottom: 10px;">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+        
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            $('#jquery-summary').css('color', '#0056b3');
+
+            $('#contactForm').validate({
+                messages: {
+                    name: "Enter your name.",
+                    email: "Enter a valid email address.",
+                    message: "Provide a message."
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
